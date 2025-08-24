@@ -1,0 +1,22 @@
+/* Estilos mínimos para reparaciones - Bootstrap maneja la mayoría del diseño */
+.btn-action {
+  margin: 0 2px;
+}
+
+/* Ajuste para la tabla responsiva */
+.table-responsive {
+  min-height: 200px;
+}
+
+/* Estilos para badges de estado y prioridad */
+.badge {
+  font-size: 0.875rem;
+  padding: 0.5em 0.75em;
+}
+
+/* Ajuste para texto truncado en la descripción */
+.text-truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

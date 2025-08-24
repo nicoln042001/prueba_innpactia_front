@@ -1,0 +1,16 @@
+/* Estilos mínimos para el dashboard - Bootstrap maneja la mayoría del diseño */
+.stat-card {
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.card {
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}

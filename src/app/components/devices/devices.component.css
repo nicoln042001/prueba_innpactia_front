@@ -1,0 +1,15 @@
+/* Estilos mínimos para dispositivos - Bootstrap maneja la mayoría del diseño */
+.btn-action {
+  margin: 0 2px;
+}
+
+/* Ajuste para la tabla responsiva */
+.table-responsive {
+  min-height: 200px;
+}
+
+/* Estilos para badges de estado */
+.badge {
+  font-size: 0.875rem;
+  padding: 0.5em 0.75em;
+}

@@ -1,0 +1,161 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="form-container">
+        <div class="text-center mb-4">
+          <h2>Registro de Usuario</h2>
+          <p class="text-muted">Crear nueva cuenta de administrador</p>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                  <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="nombre"
+              formControlName="nombre" 
+              placeholder="Ingrese su nombre"
+              [class.is-invalid]="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched">
+            <div class="invalid-feedback" *ngIf="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched">
+              {{ getErrorMessage('nombre') }}
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="apellido" class="form-label">Apellido</label>
+            <input 
+              type="text" 
+              class="form-control" 
+              id="apellido"
+              formControlName="apellido" 
+              placeholder="Ingrese su apellido"
+              [class.is-invalid]="registerForm.get('apellido')?.invalid && registerForm.get('apellido')?.touched">
+            <div class="invalid-feedback" *ngIf="registerForm.get('apellido')?.invalid && registerForm.get('apellido')?.touched">
+              {{ getErrorMessage('apellido') }}
+            </div>
+          </div>
+        </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="nombreUsuario" class="form-label">Usuario</label>
+              <input
+                type="text"
+                class="form-control"
+                id="nombreUsuario"
+                formControlName="nombreUsuario"
+                placeholder="Ingrese su usuario"
+                [class.is-invalid]="registerForm.get('nombreUsuario')?.invalid && registerForm.get('nombreUsuario')?.touched">
+              <div class="invalid-feedback" *ngIf="registerForm.get('nombreUsuario')?.invalid && registerForm.get('nombreUsuario')?.touched">
+                {{ getErrorMessage('nombreUsuario') }}
+              </div>
+              <div class="form-text" *ngIf="!registerForm.get('nombreUsuario')?.invalid || !registerForm.get('nombreUsuario')?.touched">
+                <small class="text-muted">
+                  <i class="bi bi-info-circle me-1"></i>
+                  Solo letras, números y guiones bajos. Mínimo 3 caracteres.
+                </small>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input
+                type="email"
+                class="form-control"
+                id="email"
+                formControlName="email"
+                placeholder="Ingrese su email"
+                [class.is-invalid]="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+              <div class="invalid-feedback" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+                {{ getErrorMessage('email') }}
+              </div>
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="contraseña" class="form-label">Contraseña</label>
+              <div class="input-group">
+                <input
+                  [type]="hidePassword ? 'password' : 'text'"
+                  class="form-control"
+                  id="contraseña"
+                  formControlName="contraseña"
+                  placeholder="Ingrese su contraseña"
+                  [class.is-invalid]="registerForm.get('contraseña')?.invalid && registerForm.get('contraseña')?.touched">
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  (click)="hidePassword = !hidePassword">
+                  <i class="bi" [class.bi-eye]="!hidePassword" [class.bi-eye-slash]="hidePassword"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback" *ngIf="registerForm.get('contraseña')?.invalid && registerForm.get('contraseña')?.touched">
+                {{ getErrorMessage('contraseña') }}
+              </div>
+              <div class="form-text">
+                <small class="text-muted">
+                  <i class="bi bi-info-circle me-1"></i>
+                  La contraseña debe tener al menos 8 caracteres, incluyendo una mayúscula, una minúscula, un número y un carácter especial (&#64;$!%*?&)
+                </small>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="confirmarContraseña" class="form-label">Confirmar Contraseña</label>
+              <div class="input-group">
+                <input
+                  [type]="hideConfirmPassword ? 'password' : 'text'"
+                  class="form-control"
+                  id="confirmarContraseña"
+                  formControlName="confirmarContraseña"
+                  placeholder="Confirme su contraseña"
+                  [class.is-invalid]="registerForm.get('confirmarContraseña')?.invalid && registerForm.get('confirmarContraseña')?.touched">
+                <button
+                  class="btn btn-outline-secondary"
+                  type="button"
+                  (click)="hideConfirmPassword = !hideConfirmPassword">
+                  <i class="bi" [class.bi-eye]="!hideConfirmPassword" [class.bi-eye-slash]="hideConfirmPassword"></i>
+                </button>
+              </div>
+              <div class="invalid-feedback" *ngIf="registerForm.get('confirmarContraseña')?.invalid && registerForm.get('confirmarContraseña')?.touched">
+                {{ getErrorMessage('confirmarContraseña') }}
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="rol" class="form-label">Rol</label>
+            <select
+              class="form-select"
+              id="rol"
+              formControlName="rol"
+              [class.is-invalid]="registerForm.get('rol')?.invalid && registerForm.get('rol')?.touched">
+              <option value="admin">Administrador</option>
+              <option value="technician">Técnico</option>
+            </select>
+            <div class="invalid-feedback" *ngIf="registerForm.get('rol')?.invalid && registerForm.get('rol')?.touched">
+              {{ getErrorMessage('rol') }}
+            </div>
+          </div>
+
+          <div class="d-grid gap-2">
+            <button
+              type="submit"
+              class="btn btn-primary"
+              [disabled]="!registerForm.valid || loading">
+              <span class="spinner-border spinner-border-sm me-2" *ngIf="loading"></span>
+              <span *ngIf="!loading">Registrar Usuario</span>
+            </button>
+            
+            <button
+              type="button"
+              class="btn btn-outline-secondary"
+              (click)="goToLogin()">
+              <i class="bi bi-arrow-left"></i> Volver al Login
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,14 @@
+/* Estilos mínimos para el registro - Bootstrap maneja la mayoría del diseño */
+.form-container {
+  margin-top: 2rem;
+}
+
+/* Ajuste para los botones de mostrar/ocultar contraseña */
+.input-group .btn {
+  border-left: none;
+}
+
+/* Ajuste para los inputs de contraseña */
+.input-group .form-control:not(:last-child) {
+  border-right: none;
+}

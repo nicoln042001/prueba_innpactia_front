@@ -1,0 +1,290 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container">
+    <span class="navbar-brand">Gestión de Reparaciones</span>
+    <div class="navbar-nav ms-auto">
+      <button class="btn btn-outline-light me-2" (click)="goToDashboard()">
+        <i class="bi bi-house"></i> Dashboard
+      </button>
+      <button class="btn btn-light" (click)="addRepair()">
+        <i class="bi bi-plus"></i> Nueva Reparación
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div class="main-container">
+  <!-- Formulario de búsqueda -->
+  <div class="search-form">
+    <div class="row">
+      <div class="col-md-8">
+        <input 
+          type="text" 
+          class="form-control" 
+          [(ngModel)]="searchQuery" 
+          placeholder="Buscar por descripción o cliente">
+      </div>
+      <div class="col-md-4">
+        <div class="d-flex gap-2">
+          <button class="btn btn-primary" (click)="searchRepairs()">
+            <i class="bi bi-search"></i> Buscar
+          </button>
+          <button class="btn btn-secondary" (click)="loadRepairs()">
+            Limpiar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Formulario de reparación -->
+  <div class="card mb-4" *ngIf="showForm">
+    <div class="card-header">
+      <h5 class="mb-0">{{ editingRepair ? 'Editar Reparación' : 'Nueva Reparación' }}</h5>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="repairForm" (ngSubmit)="saveRepair()">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="customer_id" class="form-label">Cliente</label>
+            <select 
+              class="form-select" 
+              id="customer_id"
+              formControlName="customer_id"
+              [class.is-invalid]="repairForm.get('customer_id')?.invalid && repairForm.get('customer_id')?.touched">
+              <option value="">Seleccione un cliente</option>
+              <option *ngFor="let customer of customers" [value]="customer.id">
+                {{ customer.first_name }} {{ customer.last_name }}
+              </option>
+            </select>
+            <div class="invalid-feedback">
+              El cliente es requerido
+            </div>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="device_id" class="form-label">Dispositivo</label>
+            <select 
+              class="form-select" 
+              id="device_id"
+              formControlName="device_id"
+              [class.is-invalid]="repairForm.get('device_id')?.invalid && repairForm.get('device_id')?.touched">
+              <option value="">Seleccione un dispositivo</option>
+              <option *ngFor="let device of devices" [value]="device.id">
+                {{ device.brand }} {{ device.model }} - {{ device.serialNumber }}
+              </option>
+            </select>
+            <div class="invalid-feedback">
+              El dispositivo es requerido
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="priority" class="form-label">Prioridad</label>
+            <select 
+              class="form-select" 
+              id="priority"
+              formControlName="priority"
+              [class.is-invalid]="repairForm.get('priority')?.invalid && repairForm.get('priority')?.touched">
+              <option value="low">Baja</option>
+              <option value="medium">Media</option>
+              <option value="high">Alta</option>
+              <option value="urgent">Urgente</option>
+            </select>
+            <div class="invalid-feedback">
+              La prioridad es requerida
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="labor_cost" class="form-label">Costo de Mano de Obra</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="labor_cost"
+              formControlName="labor_cost" 
+              placeholder="0.00"
+              step="0.01"
+              min="0">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="parts_cost" class="form-label">Costo de Repuestos</label>
+            <input 
+              type="number" 
+              class="form-control" 
+              id="parts_cost"
+              formControlName="parts_cost" 
+              placeholder="0.00"
+              step="0.01"
+              min="0">
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="issue_description" class="form-label">Descripción del Problema</label>
+          <textarea 
+            class="form-control" 
+            id="issue_description"
+            formControlName="issue_description" 
+            placeholder="Describa el problema del dispositivo"
+            rows="3"
+            [class.is-invalid]="repairForm.get('issue_description')?.invalid && repairForm.get('issue_description')?.touched"></textarea>
+          <div class="invalid-feedback">
+            La descripción es requerida
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="repair_notes" class="form-label">Notas del Técnico</label>
+            <textarea 
+              class="form-control" 
+              id="repair_notes"
+              formControlName="repair_notes" 
+              placeholder="Notas técnicas sobre la reparación"
+              rows="3"></textarea>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="diagnosis" class="form-label">Diagnóstico</label>
+            <textarea 
+              class="form-control" 
+              id="diagnosis"
+              formControlName="diagnosis" 
+              placeholder="Diagnóstico del problema"
+              rows="3"></textarea>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="parts_used" class="form-label">Partes Utilizadas</label>
+          <textarea 
+            class="form-control" 
+            id="parts_used"
+            formControlName="parts_used" 
+            placeholder="Lista de partes utilizadas en la reparación"
+            rows="2"></textarea>
+        </div>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="estimated_completion_date" class="form-label">Fecha Estimada de Completado</label>
+            <input 
+              type="date" 
+              class="form-control" 
+              id="estimated_completion_date"
+              formControlName="estimated_completion_date">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="technician_id" class="form-label">Técnico Asignado</label>
+            <select 
+              class="form-select" 
+              id="technician_id"
+              formControlName="technician_id">
+              <option value="">Sin asignar</option>
+              <option value="1">Técnico 1</option>
+              <option value="2">Técnico 2</option>
+            </select>
+          </div>
+        </div>
+        <div class="d-flex gap-2 justify-content-end">
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">
+            Cancelar
+          </button>
+          <button type="submit" class="btn btn-primary" [disabled]="!repairForm.valid">
+            {{ editingRepair ? 'Actualizar' : 'Crear' }}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Tabla de reparaciones -->
+  <div class="card">
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Descripción</th>
+              <th>Cliente</th>
+              <th>Dispositivo</th>
+              <th>Estado</th>
+              <th>Prioridad</th>
+              <th>Mano de Obra</th>
+              <th>Repuestos</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let repair of paginatedRepairs; let i = index">
+              <td>#{{ repair.id }}</td>
+              <td>
+                <div class="text-truncate" style="max-width: 200px;" title="{{ repair.issue_description }}">
+                  {{ repair.issue_description }}
+                </div>
+              </td>
+              <td>{{ getCustomerName(repair.customer_id) }}</td>
+              <td>{{ getDeviceInfo(repair.device_id) }}</td>
+              <td>
+                <span class="badge bg-{{ getStatusColor(repair.status) }}">
+                  {{ getStatusText(repair.status) }}
+                </span>
+              </td>
+              <td>
+                <span class="badge bg-{{ getPriorityColor(repair.priority) }}">
+                  {{ getPriorityText(repair.priority) }}
+                </span>
+              </td>
+              <td>
+                <span *ngIf="repair.labor_cost; else noCost">
+                  ${{ repair.labor_cost }}
+                </span>
+                <ng-template #noCost>-</ng-template>
+              </td>
+              <td>
+                <span *ngIf="repair.parts_cost; else noCost">
+                  ${{ repair.parts_cost }}
+                </span>
+                <ng-template #noCost>-</ng-template>
+              </td>
+              <td>
+                <button class="btn btn-sm btn-primary btn-action" (click)="editRepair(repair)" title="Editar">
+                  <i class="bi bi-pencil"></i>
+                </button>
+                <button class="btn btn-sm btn-danger btn-action" (click)="deleteRepair(repair)" title="Eliminar">
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Paginación -->
+      <nav *ngIf="totalPages > 1">
+        <ul class="pagination">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link" href="#" (click)="changePage(currentPage - 1)">Anterior</a>
+          </li>
+          <li class="page-item" *ngFor="let page of [].constructor(totalPages); let i = index" 
+              [class.active]="currentPage === i + 1">
+            <a class="page-link" href="#" (click)="changePage(i + 1)">{{ i + 1 }}</a>
+          </li>
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <a class="page-link" href="#" (click)="changePage(currentPage + 1)">Siguiente</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Estados de carga y sin datos -->
+      <div *ngIf="loading" class="text-center py-4">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Cargando...</span>
+        </div>
+        <p class="mt-2">Cargando reparaciones...</p>
+      </div>
+
+      <div *ngIf="!loading && repairs.length === 0" class="text-center py-4">
+        <i class="bi bi-tools display-1 text-muted"></i>
+        <p class="text-muted">No hay reparaciones registradas</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,67 @@
+<div class="container">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+      <div class="form-container">
+        <div class="text-center mb-4">
+          <h2>Iniciar Sesión</h2>
+          <p class="text-muted">Sistema de Reparación de Teléfonos</p>
+        </div>
+        
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+                           <div class="mb-3">
+                   <label for="nombreUsuario" class="form-label">Usuario</label>
+                   <input
+                     type="text"
+                     class="form-control"
+                     id="nombreUsuario"
+                     formControlName="nombreUsuario"
+                     placeholder="Ingrese su usuario"
+                     [class.is-invalid]="loginForm.get('nombreUsuario')?.invalid && loginForm.get('nombreUsuario')?.touched">
+                   <div class="invalid-feedback" *ngIf="loginForm.get('nombreUsuario')?.invalid && loginForm.get('nombreUsuario')?.touched">
+                     {{ getErrorMessage('nombreUsuario') }}
+                   </div>
+                 </div>
+
+                           <div class="mb-3">
+                   <label for="contraseña" class="form-label">Contraseña</label>
+                   <div class="input-group">
+                     <input
+                       [type]="hidePassword ? 'password' : 'text'"
+                       class="form-control"
+                       id="contraseña"
+                       formControlName="contraseña"
+                       placeholder="Ingrese su contraseña"
+                       [class.is-invalid]="loginForm.get('contraseña')?.invalid && loginForm.get('contraseña')?.touched">
+                     <button
+                       class="btn btn-outline-secondary"
+                       type="button"
+                       (click)="hidePassword = !hidePassword">
+                       <i class="bi" [class.bi-eye]="!hidePassword" [class.bi-eye-slash]="hidePassword"></i>
+                     </button>
+                   </div>
+                   <div class="invalid-feedback" *ngIf="loginForm.get('contraseña')?.invalid && loginForm.get('contraseña')?.touched">
+                     {{ getErrorMessage('contraseña') }}
+                   </div>
+                 </div>
+
+          <button 
+            type="submit" 
+            class="btn btn-primary w-100" 
+            [disabled]="!loginForm.valid || loading">
+            <span class="spinner-border spinner-border-sm me-2" *ngIf="loading"></span>
+            <span *ngIf="!loading">Iniciar Sesión</span>
+          </button>
+        </form>
+        
+        <!-- Enlace para registro -->
+        <div class="text-center mt-3">
+          <p class="text-muted mb-0">¿No tienes una cuenta?</p>
+          <button type="button" class="btn btn-outline-primary btn-sm" (click)="navigateToRegister()">
+            <i class="bi bi-person-plus me-1"></i>
+            Registrarse
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
